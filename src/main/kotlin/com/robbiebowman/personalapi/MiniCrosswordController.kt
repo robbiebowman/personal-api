@@ -188,7 +188,7 @@ class MiniCrosswordController {
             .withMaxTokens(8192)
             .withMapper(claudeMapper())
             .withTool(::defineCrosswordClues)
-            .withSystemPrompt("Given a list of words from the user, write creative and fun crossword clues for each. Avoid making overly simple or direct clues unless the word is obscure. The clues can be silly. Be sure not to use the word itself in the clue. Return the clues by calling defineCrosswordClues.")
+            .withSystemPrompt("Given a list of words from the user, write creative and fun crossword clues for each. Avoid making overly simple or direct clues unless the word is obscure. The clues can be silly. Be sure not to use the word itself in the clue. Entries come from a crossword word list, so they may be proper nouns or names, abbreviations, or multi-word phrases written with the spaces removed (e.g. \"bbking\" is B.B. King, \"inlaw\" is in-law); clue them as what they really are, and if an entry is an abbreviation or a phrase, the clue should signal that. Return the clues by calling defineCrosswordClues.")
             .build()
         val response = claudeClient.getChatCompletion(
             listOf(
